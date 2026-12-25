@@ -1,0 +1,46 @@
+# Axiom report, Lean 4.37.1 and Mathlib v4.37.1 (commit 58f6e1ab), 24 December 2026.
+#
+# How it was made. Each module was compiled on its own with `lean -j1 -DautoImplicit=false`, with
+# warnings as errors, except Challenge, whose only messages were the two "declaration uses `sorry`"
+# warnings. Then the file below was run with lean against that build. It imports the modules
+# without being one, so it is not part of the repository; lean/build.sh writes the same kind of
+# file to a temporary directory.
+#
+#   import Solution
+#   import N23.PaperSets
+#   #check @N23.threshold
+#   #check @N23.outsideQuantum
+#   #print axioms N23.<name>   (for each name below, in this order)
+#
+# Sources (sha256):
+#   807ae3b4d4ac9ceb190c80289dddb562a6e4abd3fe1061c0193629c9227aee73  lean/N23/Defs.lean
+#   253b63070a23a9fca131d634794349cdf9429cadb4c4c26f6e51b0e41a75c523  lean/N23/Exclusion.lean
+#   d7b82a117b80377393cdc04076f7c49b5d173db512480e49b1b2276f74f8ceea  lean/N23/Models.lean
+#   569dce1071e5bbc56c0df94338045a70026a2865df02b3933e6dfe600ec44c34  lean/N23/Main.lean
+#   76354c8d6dc6dfc8c099af2cd1eac90e45b891858f6588d789ef5c32f30992b5  lean/N23/PaperSets.lean
+#   73660840b88108a1b0ab261532346f361aa5d96c0bb10add31802a3aafaa229c  lean/Challenge.lean
+#   74bb054bc89e12c06bb79346cd7cdb513190ac17e5ad83aa1ec5cfb2b9504c44  lean/Solution.lean
+#
+# Not yet done on Lean 4.37.1: lean/build.sh on a fresh copy (it repeats this check and replays
+# every module with leanchecker) and Comparator (lake comparator, or the Palomar preflight).
+#
+# Output:
+N23.threshold : N23.Threshold
+N23.outsideQuantum : N23.OutsideQuantum
+'N23.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.outsideQuantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.no_state_realizes_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.paper_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.witness_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.le_harmonicMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.harmonicMean_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.operator_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.witnessOp_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.witness_nonneg_of_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.witness_nonneg_of_mem_Cqc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.witness_nonneg_of_mem_Cq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.witness_nonneg_of_mem_Cqa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.Cqs_subset_Cqc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.Local_subset_Cq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.Local_subset_Cqs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N23.box_mem_Local' depends on axioms: [propext, Classical.choice, Quot.sound]
