@@ -21,8 +21,10 @@
 #   73660840b88108a1b0ab261532346f361aa5d96c0bb10add31802a3aafaa229c  lean/Challenge.lean
 #   74bb054bc89e12c06bb79346cd7cdb513190ac17e5ad83aa1ec5cfb2b9504c44  lean/Solution.lean
 #
-# Not yet done on Lean 4.37.1: lean/build.sh on a fresh copy (it repeats this check and replays
-# every module with leanchecker) and Comparator (lake comparator, or the Palomar preflight).
+# Also done on Lean 4.37.1, on these same sources: a clean-room build of a fresh copy with warnings
+# as errors, the axioms of the two compared theorems and a leanchecker replay of all seven modules,
+# all passed (output/replay.txt). Not run locally: lean/build.sh itself and lake comparator;
+# Comparator and the independent kernels are run by Palomar's verification.
 #
 # Output:
 N23.threshold : N23.Threshold

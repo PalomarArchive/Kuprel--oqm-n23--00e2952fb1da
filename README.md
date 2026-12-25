@@ -4,9 +4,13 @@
 seven Lean files and 1,367 lines, with no added axiom, no `native_decide` and no `sorry` outside the
 statement file [Challenge.lean](lean/Challenge.lean). The two compared theorems and the lemmas they
 rest on depend only on `propext`, `Classical.choice` and `Quot.sound`
-([output/axioms.txt](output/axioms.txt)). The answer is not new: Zach Sparks claimed it in a research
-note in December 2026, and the witness and the local model used here are his. What this repository
-adds is a machine-checked proof, in which one step is proved differently.
+([output/axioms.txt](output/axioms.txt)), and a clean-room build with a `leanchecker` replay of all
+seven modules passed ([output/replay.txt](output/replay.txt)). The answer is not new: Zach Sparks
+claimed it in a research note in December 2026, and the witness and the local model used here are
+his; he also published Lean code for the exclusion from the commuting-operator set (see
+[Credits](#credits)). What this repository adds is a machine-checked proof of the whole statement,
+both directions for the local set and for each of the four quantum sets, in which one step is
+proved differently, with a statement file that imports only Mathlib.
 
 ## The question
 
@@ -19,15 +23,36 @@ Gazi, Chatterjee, Karmakar, Patra, Banik and Das Bhowmik
 | `x = y` | 1/17 | 2/17 | 2/17 | 12/17 |
 | `x ≠ y` | 0 | 3/17 | 3/17 | 11/17 |
 
-They prove that `p_N` is almost quantum for every `N` (Theorem 2), local if and only if `N ≤ 13`
-(Proposition 1), and outside the commuting-operator set for `N ≥ 18` (Corollary 2). On p. 19 they
-write: "Whether it is quantum for 14 ≤ N ≤ 17 is left open." The Open Quantum Problems catalogue
-lists the question as [entry N23](https://openquantumproblems.com/p/N23): for `14 ≤ N ≤ 17`, does
-`p_N` belong to the finite-dimensional, the spatial, the approximate or the commuting-operator
-quantum set? The catalogue also reports that the sequential bound (S44) of Chaturvedi and Pawłowski
-([arXiv:2611.21371](https://arxiv.org/abs/2611.21371v1)) excludes `N ≥ 16` from the
-commuting-operator set. Their paper does not apply the bound to this box: Zach Sparks made that
-reduction in his note (see [Credits](#credits)), and the catalogue checked it.
+They prove that `p_N` is almost quantum for every `N ≥ 2` (Theorem 2), local if and only if
+`N ≤ 13` (Proposition 1), and outside the commuting-operator set for `N ≥ 18` (Corollary 2). At the
+end of Section 6, after Proposition 1 (p. 19 of version 1), they write: "Whether it is quantum for
+14 ≤ N ≤ 17 is left open." The Open Quantum Problems catalogue lists the question as
+[entry N23](https://openquantumproblems.com/p/N23): for `14 ≤ N ≤ 17`, does `p_N` belong to the
+finite-dimensional, the spatial, the approximate or the commuting-operator quantum set? The
+catalogue also reports that the sequential bound (S44) of Chaturvedi and Pawłowski
+([arXiv:2611.21371](https://arxiv.org/abs/2611.21371v1)), which holds at every level of the
+Navascués–Pironio–Acín hierarchy that contains the tested words, reads `(m + 2)/17 ≤ 1` on `m`
+settings of `p_N` and so excludes `N ≥ 16`. According to the catalogue, their paper does not make
+this reduction to the box; the catalogue attributes it to Zach Sparks and checked it. Sparks's note
+in turn credits the exclusion of `N ≥ 16` to Chaturvedi and Pawłowski and counts `N = 14` and
+`N = 15` as its own additions (see [Credits](#credits)).
+
+## Why it matters
+
+Gazi et al. built `p_N` to separate almost-quantum correlations, the `1 + AB` level of the
+Navascués–Pironio–Acín hierarchy, from commuting-operator correlations. In a zero-error test of
+equality of `N ≥ 3` labels with one bit of communication, every quantum model, up to commuting
+operators, certifies equality with probability at most `1/N` (their Theorem 1 and Corollary 1), the
+value of shared randomness, whereas `p_N` does so with probability `1/17` at every `N`. Their face witness excludes `p_N` from the quantum sets only from
+`N = 18`, while `p_N` is nonlocal from `N = 14`, which left the window `14 ≤ N ≤ 17`. The theorem
+here closes it: for this box the quantum and the local thresholds coincide, so, with Theorem 2 of
+Gazi et al. (not formalized here), `p_N` is almost quantum and in none of the quantum sets for every
+`N ≥ 14`. The separation therefore begins exactly where nonlocality does. The tool is the linear
+inequality `169 S + N (W − 25 D) ≥ 0` (see [How the proof goes](#how-the-proof-goes)), valid for
+every commuting-operator correlation with two outcomes and any number of settings, without the
+exact zeros that the face witness of Gazi et al. requires. The question concerns researchers on Bell
+nonlocality and the boundary of the quantum set of correlations: the Navascués–Pironio–Acín
+hierarchy and almost-quantum correlations.
 
 ## The result
 
@@ -77,7 +102,7 @@ All definitions are in [lean/N23/Defs.lean](lean/N23/Defs.lean), each with a doc
 | the box `p_N` | `box N a b x y`: entry `(a, b)` of the matrix `!![δ, 3 - δ; 3 - δ, 11 + δ] / 17`, with `δ = 1` if `x = y` and `δ = 0` otherwise | `box_eq_paperBox` proves that it is the paper's Table 2, and `box_probability` that each `p_N(··\|xy)` is a probability distribution with both marginals 3/17 (in PaperSets.lean). |
 | local | `Local N`: a shared variable with `k` values and weights `w i ≥ 0` summing to 1; Alice answers `f i x` and Bob `g i y` | Deterministic answers; the paper allows random responses. |
 | `C_q`, finite-dimensional | `Cq N`: dimensions `d`, `e`; POVMs `E x` and `F y` given by complex `d × d` and `e × e` matrices; a density matrix `ρ` on `ℂ^d ⊗ ℂ^e`; `p = Tr((E x a ⊗ F y b) ρ)`, with the Kronecker product | A unit vector `ψ` is the case `ρ = ψψ*`. |
-| `C_qs`, spatial | `Cqs N`: complex Hilbert spaces `H` and `K` of any dimension; POVMs of bounded operators; a unit vector `ψ` of the completion of the algebraic tensor product `H ⊗ K`; `p = ⟪ψ, (E x a ⊗ F y b) ψ⟫` | The completion is the Hilbert space tensor product: its norm comes from the inner product with `⟪v ⊗ w, v' ⊗ w'⟫ = ⟪v, v'⟫ ⟪w, w'⟫`. `tensorOp S T`, the operator `S ⊗ T`, is the continuous extension of `v ⊗ w ↦ S v ⊗ T w`. |
+| `C_qs`, spatial | `Cqs N`: complex Hilbert spaces `H` and `K` of any dimension; POVMs of bounded operators; a unit vector `ψ` of the completion of the algebraic tensor product `H ⊗ K`; `p = ⟪ψ, (E x a ⊗ F y b) ψ⟫` | The completion is the Hilbert space tensor product: its norm comes from the inner product with `⟪v ⊗ w, v' ⊗ w'⟫ = ⟪v, v'⟫ ⟪w, w'⟫`. `tensorOp S T`, the operator `S ⊗ T`, is the continuous extension of `v ⊗ w ↦ S v ⊗ T w`. Mathlib's `extend` returns `0` unless the embedding is dense and uniformly inducing; the embedding of `H ⊗ K` into its completion is both, and `tensorOp_coe` (Models.lean) proves that `tensorOp S T` agrees with `S ⊗ T` on `H ⊗ K`. |
 | `C_qa`, approximate | `Cqa N := closure (Cq N)` | Closure for entrywise convergence of tables. |
 | `C_qc`, commuting-operator | `Cqc N`: one complex Hilbert space `H`; POVMs `E x` and `F y` on `H`, every `E x a` commuting with every `F y b`; a unit vector `ψ`; `p = ⟪ψ, E x a F y b ψ⟫` | |
 
@@ -97,12 +122,13 @@ them (see [How this was made](#how-this-was-made)). These points came up.
   answers. The paper allows random responses, which are mixtures of deterministic ones; the
   equivalence is not proved here, but `paper_threshold` covers the paper's local set.
 * **The paper's own definitions.** [PaperSets.lean](lean/N23/PaperSets.lean) transcribes them:
-  `PaperLocal` (random responses), `PaperCq` (projective measurements and a unit vector, in
-  coordinates), `PaperCqs` (projective measurements and a unit vector of a Hilbert tensor product
-  given by its universal property) and `PaperCqc`. Each of the paper's quantum sets lies in the
-  corresponding Lean set, the paper's local set lies in `Cq`, and the 17-label model below lies in
-  each of the paper's sets. Hence `paper_threshold`: the box lies in the paper's local set, `C_q`,
-  `C_qs`, closure of `C_q` or `C_qc` if and only if `N ≤ 13`.
+  `PaperLocal` (random responses, finitely many values of the shared variable), `PaperCq`
+  (projective measurements and a unit vector, in coordinates), `PaperCqs` (projective measurements
+  and a unit vector of a Hilbert tensor product given by its universal property) and `PaperCqc`.
+  Each of the paper's quantum sets lies in the corresponding Lean set, the paper's local set lies in
+  `Cq`, and the 17-label model below lies in each of the paper's sets. Hence `paper_threshold`: the
+  box lies in the paper's local set, `C_q`, `C_qs`, closure of `C_q` or `C_qc` if and only if
+  `N ≤ 13`.
 * **`Cqa`** is defined as the closure of `Cq`. The paper also writes it as the closure of `C_qs`;
   that equality is not proved here.
 * **The chain** `C_q ⊆ C_qs ⊆ C_qa ⊆ C_qc`, which the catalogue recalls, is not part of the
@@ -160,9 +186,9 @@ It is proved in any unital C*-algebra, in three steps.
    `linear_combination` in a commutative ring (`exists_commRing`). Every term on the right is a
    product of commuting nonnegative elements. With step 1, `24 c ≤ 48 h ≤ 169 a b + 1 − a − b`
    (`operator_ineq_of_isUnit`).
-3. *A limit* (`operator_ineq`). In general, apply step 2 to `(1 − ε) a + ε`, `(1 − ε) b + ε` and
-   `(1 − ε) c` for `0 < ε < 1`; the first two then have an invertible sum. Let `ε → 0`, using that
-   the order of a C*-algebra is closed.
+3. *A limit* (`operator_ineq`). In general, apply steps 1 and 2 (`operator_ineq_of_isUnit`) to
+   `(1 − ε) a + ε`, `(1 − ε) b + ε` and `(1 − ε) c` for `0 < ε < 1`; the first two then have an
+   invertible sum. Let `ε → 0`, using that the order of a C*-algebra is closed.
 
 **From operators to tables.**
 
@@ -198,8 +224,9 @@ nonnegativity of the witness on each set and `witness_box`. `outsideQuantum` is 
 * The note bounds `c` by two harmonic means, `h(a, b)` and `a + b − 1 + h(1 − a, 1 − b)`, takes a
   convex combination of the two bounds, and checks a scalar inequality on the joint spectrum of
   `a` and `b`, for every `t` in `[0, 1]`. Here only `t = 1/13` is treated: the first bound suffices,
-  and the scalar inequality is replaced by the identity of step 2, which was found for this
-  formalization.
+  and the scalar inequality is replaced by the identity of step 2, which the proving agent derived
+  for this formalization without opening Zach Sparks's Lean; whether that Lean or the literature
+  uses a similar identity was not checked.
 * The note defines `b/(a + b)` and `a/(a + b)` by the joint spectral calculus, with the value 1/2 on
   the joint kernel. Here the limit of step 3 replaces that construction.
 * The note passes from operators to states by positivity or the GNS construction. Here one lemma
@@ -223,6 +250,7 @@ nonnegativity of the witness on each set and `witness_box`. `outsideQuantum` is 
 | [lean/formalization.yaml](lean/formalization.yaml) | metadata: sources, authorship, AI use, review |
 | [lean/build.sh](lean/build.sh) | a build with plain `lean`, without lake |
 | [output/axioms.txt](output/axioms.txt) | the axiom report |
+| [output/replay.txt](output/replay.txt) | the report of the clean-room build and `leanchecker` replay |
 
 ## How to check it
 
@@ -242,7 +270,8 @@ Challenge.lean. `lake comparator` reads `comparator.json` and checks that `N23.t
 imports only Mathlib, with the same definitions, and that their proofs use no axioms other than
 `propext`, `Quot.sound` and `Classical.choice`. It needs Linux with bubblewrap. The workflow
 [palomar-preflight.yml](.github/workflows/palomar-preflight.yml) runs Palomar's own verification on
-a given commit, which also replays the proofs in the independent kernels con-ron and NanoDa.
+a given commit, which also checks the exported proofs with Lean's kernel and the independent kernel
+con-ron, and replays them in NanoDa as an advisory check.
 
 **Without lake.** [lean/build.sh](lean/build.sh) compiles each module with plain `lean` against a
 prebuilt Mathlib v4.37.1, with warnings counted as errors; Challenge.lean is compiled without that
@@ -254,10 +283,18 @@ paths on the machine where the proof was checked.
 
 **What has been run.**
 
-* On Lean 4.37.1 (this version): every module compiled with warnings as errors, and Challenge.lean
-  with only its two `sorry` warnings; then the axiom report [output/axioms.txt](output/axioms.txt).
-  Not yet run on this version: `lean/build.sh` on a fresh copy, with its `leanchecker` replay, and
-  Comparator or the Palomar preflight.
+* On Lean 4.37.1 (this version), 24 December 2026: every module compiled with warnings as errors,
+  and Challenge.lean with only its two `sorry` warnings; then the axiom report
+  [output/axioms.txt](output/axioms.txt).
+* On Lean 4.37.1, the same day, on a fresh copy of the same seven files (same sha256): a clean-room
+  check, with a scan for forbidden constructs, the same strict build module by module, the axioms
+  of the two compared theorems, and a `leanchecker` replay of all seven modules (N23.Defs,
+  N23.Exclusion, N23.Models, N23.Main, N23.PaperSets, Challenge, Solution). Everything passed; the
+  report is [output/replay.txt](output/replay.txt). This check used the coordinating agent's own
+  scripts, with plain `lean` and without lake; `lean/build.sh` itself, which runs the same steps,
+  has not been run on this version.
+* `lake comparator` has not been run locally. Comparator, Lean's kernel and con-ron are run by
+  Palomar's verification, whose report for the submitted commit is the record of that check.
 * On Lean 4.33.0 (the first version, before the module system, Challenge.lean, Solution.lean and
   PaperSets.lean): a build of a fresh copy with warnings as errors, the axiom check, and a
   `leanchecker` replay of the four modules Defs, Exclusion, Models and Main.
@@ -281,22 +318,31 @@ paths on the machine where the proof was checked.
   [commit 18d5ac8](https://github.com/zpsparks2026/falsifai-quantum-correlations/blob/18d5ac8cd5a56f6e712b7160f1b04cc8b7e1ef5f/harmonic-mean-bounds/fixed-box-threshold/CONSOLIDATED.md)),
   submitted to the catalogue in
   [issue #141](https://github.com/jpbruneton/open_quantum_problems/issues/141). The threshold
-  `N ≤ 13` for all the sets, the integer witness `169 S + N (W − 25 D)` at `t = 1/13` with its value
-  `13 N (13 − N) / 17`, and the 17-label local model are his. The note reports GPT-6.2 assistance
-  under his direction. For its harmonic-mean bounds it cites Z. Tarcsay, "On the parallel sum of
-  positive operators, forms, and functionals", Acta Math. Hungar. 147, 408–426 (2015).
-* **The exclusion of `N ≥ 16`** comes from the sequential bound (S44) of A. Chaturvedi and
-  M. Pawłowski, "Information Causality Defeats Every Finite NPA Level",
-  [arXiv:2611.21371](https://arxiv.org/abs/2611.21371v1). Their paper does not apply the bound to
-  this box. Zach Sparks made that reduction in his note of 10 December 2026, and the catalogue
-  checked it in its
-  [review of 17 December 2026](https://github.com/jpbruneton/open_quantum_problems/blob/main/docs/reviews/2026-12-17-literature-update.md).
-* **Earlier Lean.** Zach Sparks also published a Lean proof of the exclusion half, for commuting
-  effects on a Hilbert space and a unit vector
-  ([`N23.gazi_box_commuting_operator_bound`, commit 70a107a](https://github.com/zpsparks2026/falsifai-quantum-correlations/blob/70a107a28972c681386cca0d383cfe1de86211b8/harmonic-mean-bounds/fixed-box-threshold/lean/N23/Hilbert.lean)).
-  This repository does not use it, and no code from it appears here. The agents that wrote,
-  reviewed and audited the statement here read its main theorem for comparison; the agent that
-  proved the exclusion did not open it.
+  `N ≤ 13` for the four quantum sets (the local threshold is Proposition 1 of Gazi et al.), the
+  integer witness `169 S + N (W − 25 D)` at `t = 1/13` with its value `13 N (13 − N) / 17`, and the
+  17-label local model are his. The note reports GPT-6.2 assistance under his direction. For its
+  harmonic-mean bounds it cites Z. Tarcsay, "On the parallel sum of positive operators, forms, and
+  functionals", Acta Math. Hungar. 147, 408–426 (2015).
+* **The exclusion of `N ≥ 16`.** According to the catalogue, in its entry and in its
+  [review of 17 December 2026](https://github.com/jpbruneton/open_quantum_problems/blob/main/docs/reviews/2026-12-17-literature-update.md),
+  the sequential bound (S44) of A. Chaturvedi and M. Pawłowski, "Information Causality Defeats
+  Every Finite NPA Level", [arXiv:2611.21371](https://arxiv.org/abs/2611.21371v1) (Supplement S5.1,
+  as the catalogue and the note cite it), reads `(m + 2)/17 ≤ 1` on `m` settings of the box and so
+  excludes `N ≥ 16`. Also according to the catalogue, their paper does not apply the bound to this
+  box: the reduction is Zach Sparks's, and the catalogue checked it. Sparks's note credits the
+  exclusion of `N ≥ 16` to Chaturvedi and Pawłowski and counts `N = 14` and `N = 15` as its own
+  additions. Their paper was not read for this formalization and is not used in the proof.
+* **Earlier Lean.** Zach Sparks also published Lean code for the exclusion half
+  ([`N23.gazi_box_commuting_operator_bound`, commit 70a107a](https://github.com/zpsparks2026/falsifai-quantum-correlations/blob/70a107a28972c681386cca0d383cfe1de86211b8/harmonic-mean-bounds/fixed-box-threshold/lean/N23/Hilbert.lean)):
+  if positive contractions `P_i` and `Q_j` on a complex Hilbert space commute across the parties,
+  and a unit vector gives the correlations `δ_ij/17` and the marginals `3/17` of the box, then
+  `n ≤ 13`. Its proof applies an operator inequality from his `N23/Main.lean`, which was not read
+  here; judging from the coefficients 169 and 24 in that proof, it is the same integer inequality
+  at `t = 1/13`. According to the catalogue, the local model and the passage from general states to
+  vector states are not formalized there, and its build was not rerun here. This repository does
+  not use it, and no code from it appears here. The agents that wrote, reviewed and audited the
+  statement here read its main theorem for comparison, and the file was read in full for this
+  account after the proofs were complete; the agent that proved the exclusion did not open it.
 * **The catalogue** "Open Problems in Quantum Mechanics for AI Agents" (J.-P. Bruneton and
   contributors), for the entry and its account of the literature.
 * **Mathlib and Lean**, on which everything here rests.
@@ -317,9 +363,10 @@ copy, the axioms, a kernel replay, a second comparison of the statement with the
 further checks in Lean, among them a transcription of the paper's definitions and the exclusion
 for general states. Another agent ported the package to Lean 4.37.1 and the module system, added
 Challenge.lean and Solution.lean, and turned those two checks of the auditor into PaperSets.lean
-and `no_state_realizes_box`. The statement, the review, the proofs and the audit used
-claude-opus-5-6; the port and this documentation used claude-opus-5-5. All of this took place on
-24 December 2026.
+and `no_state_realizes_box`. The coordinating agent then ran the clean-room check of the ported
+package recorded in [output/replay.txt](output/replay.txt). The statement, the review, the proofs
+and the audit used claude-opus-5-6; the port and this documentation used claude-opus-5-5. All of
+this took place on 24 December 2026.
 
 No human expert has reviewed the statement or the proofs. The Lean kernel checks the proofs.
 Whether the Lean statement says what the question asks rests on the agents' reviews and on the

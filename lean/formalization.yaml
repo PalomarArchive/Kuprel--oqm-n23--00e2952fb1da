@@ -13,15 +13,22 @@ project:
     the local set, to the finite-dimensional quantum set, to the spatial quantum set, to the
     approximate quantum set (the closure of the finite-dimensional set) or to the
     commuting-operator set, each taken separately, if and only if N ≤ 13. In particular, for
-    14 ≤ N ≤ 17 it lies in none of the four quantum sets. Measurements are arbitrary two-outcome
-    POVMs; the finite-dimensional set uses density matrices, and the spatial and commuting-operator
-    sets use unit vectors. A further theorem excludes general states on C*-algebras for N ≥ 14.
-    The result was claimed by Zach Sparks in a research note, which supplies the linear witness
-    169 S + N (W − 25 D), whose value on p_N is 13 N (13 − N)/17, and the 17-label local model for
-    N ≤ 13. The witness is nonnegative on the commuting-operator set because
-    24 c ≤ 169 a b + 1 − a − b whenever a and b commute, 0 ≤ c ≤ a ≤ 1 and c ≤ b ≤ 1. This operator
-    inequality is proved here in every unital C*-algebra, by a route different from the note's: a
-    harmonic-mean bound, an algebraic identity and a limit argument.
+    14 ≤ N ≤ 17 it lies in none of the four quantum sets. With Theorem 2 of Gazi et al. (not
+    formalized), p_N is therefore almost quantum but not quantum for every N ≥ 14, so the
+    almost-quantum/quantum separation that Gazi et al. established from N = 18 starts exactly where
+    p_N becomes nonlocal; the question is of interest to researchers on Bell nonlocality, the
+    Navascués–Pironio–Acín hierarchy and almost-quantum correlations. Measurements are arbitrary
+    two-outcome POVMs; the finite-dimensional set uses density matrices, and the spatial and
+    commuting-operator sets use unit vectors. A further theorem, not among the compared
+    declarations, excludes general states on C*-algebras for N ≥ 14. The result was claimed by
+    Zach Sparks in a research note, which supplies the linear witness 169 S + N (W − 25 D), where
+    S = Σ_{x,y} p(00|xy), D = Σ_x p(00|xx) and W = Σ_x p(11|xx), whose value on p_N is
+    13 N (13 − N)/17, and the 17-label local model for N ≤ 13. The witness is nonnegative on the
+    commuting-operator set because 24 c ≤ 169 a b + 1 − a − b, where a and b are the averages of
+    Alice's and Bob's outcome-0 effects and c the average of the products of matched effects,
+    whenever a and b commute, 0 ≤ c ≤ a ≤ 1 and c ≤ b ≤ 1. This operator inequality is proved here
+    in every unital C*-algebra, by a route different from the note's: a harmonic-mean bound, an
+    algebraic identity and a limit argument.
   authors:
     - "Brett Kuprel"
   responsible_maintainers:
@@ -60,7 +67,8 @@ sources:
       model are taken from the note. The proof of the operator inequality is different: the note
       combines two harmonic-mean (parallel-sum) bounds and checks a scalar inequality on the joint
       spectrum, for every t in [0, 1]; the Lean proof treats only t = 1/13 and uses the first bound
-      alone, an algebraic identity found for this formalization, and a limit argument instead of
+      alone, an algebraic identity derived for this formalization (not checked against the
+      literature or against Zach Sparks's Lean), and a limit argument instead of
       the spectral calculus. The note's own proof of that step was therefore not checked line by
       line. The note takes n positive; the Lean theorem also covers N = 0. The note's later
       supplements (NPA certificates at n = 14, a noise radius, a one-sided relaxation threshold)
@@ -75,40 +83,43 @@ sources:
       - "Anandamay Das Bhowmik"
     id: "arXiv:2610.41448v1"
     type: "paper"
-    location: "https://arxiv.org/abs/2610.41448v1 (version 1, 30 October 2026): Section 2, Table 2, Proposition 1, Corollary 2 and p. 19"
-    relationship: "background"
+    location: "https://arxiv.org/abs/2610.41448v1 (version 1, 30 October 2026): Section 2, Table 2, Theorem 2, Proposition 1, Corollary 2 and the end of Section 6 (p. 19)"
+    relationship: "independently-proves"
     author_endorsement: "not-contacted"
     note: >-
       Source of the box (Table 2), of the definitions of the correlation sets (Section 2) and of
-      the question, stated on p. 19: "Whether it is quantum for 14 ≤ N ≤ 17 is left open." The
-      relationship is background because the recorded result is the threshold claimed in the note,
-      not a result of the paper. Its Proposition 1 (local exactly for N ≤ 13) and Corollary 2
-      (outside the commuting-operator set for N ≥ 18) are special cases of N23.threshold, proved
-      here with the note's witness and local model rather than by the paper's arguments. The paper
+      the question, stated at the end of Section 6 (p. 19): "Whether it is quantum for
+      14 ≤ N ≤ 17 is left open." The relationship is independently-proves: N23.threshold contains
+      the paper's Proposition 1 (local exactly for N ≤ 13) and the statement of its Corollary 2
+      about this box (outside the commuting-operator set for N ≥ 18), proved here with the note's
+      witness and local model rather than by the paper's arguments. The general face inequality
+      of Corollary 2 is not formalized, and the threshold for 14 ≤ N ≤ 17 is the note's claim, not
+      a result of the paper. The paper
       defines the quantum sets with projective measurements and unit vectors, and local models
       with random responses; the Lean sets allow POVMs, a density matrix for the finite-dimensional
       set and deterministic local answers. N23.paper_threshold in N23/PaperSets.lean proves the
       threshold for the paper's own definitions too. The almost-quantum membership of the box
-      (Theorem 2) is not formalized.
+      (Theorem 2, for N ≥ 2) is not formalized.
   - title: "Information Causality Defeats Every Finite NPA Level"
     authors:
       - "A. Chaturvedi"
       - "M. Pawłowski"
     id: "arXiv:2611.21371v1"
     type: "paper"
-    location: "https://arxiv.org/abs/2611.21371v1 (version 1, 16 November 2026), Supplementary S5.1, inequality (S44)"
+    location: "https://arxiv.org/abs/2611.21371v1 (version 1, 16 November 2026), Supplement S5.1, inequality (S44), as cited by the catalogue and the note; not read here"
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Earlier partial answer, as reported by the note and the catalogue entry. According to the
-      entry, the sequential bound (S44) holds at level L of the Navascués–Pironio–Acín hierarchy
-      for 2 ≤ m ≤ min(N, L), that is, at the levels that contain the tested words, and on m
-      settings of the box it reads (m + 2)/17 ≤ 1. It therefore excludes the box for N ≥ 16 at
-      every level L ≥ 16, and hence from the commuting-operator set. The paper does not apply
-      (S44) to the box: Zach Sparks made that reduction in his note of 10 December 2026, and the
-      catalogue checked it in its review of 17 December 2026
-      (docs/reviews/2026-12-17-literature-update.md in its repository). The paper was not used in
-      the proof and was not read for this formalization.
+      Earlier partial result, as reported by the catalogue entry and the note. According to the
+      entry, the sequential bound (S44) holds at every level of the Navascués–Pironio–Acín
+      hierarchy that contains the tested words, and on m settings of the box it reads
+      (m + 2)/17 ≤ 1, which excludes the box for N ≥ 16 from those levels and hence from the
+      commuting-operator set. According to
+      the catalogue, in the entry and in its review of 17 December 2026
+      (docs/reviews/2026-12-17-literature-update.md in its repository), the paper does not apply
+      (S44) to the box: the reduction is the note's, and the catalogue checked it. The note
+      itself credits the exclusion of N ≥ 16 to this paper and counts N = 14 and N = 15 as its
+      own additions. The paper was not used in the proof and was not read for this formalization.
   - title: "Quantum membership of the Gazi et al. equality box at 14 to 17 settings (Open Quantum Problems, entry N23)"
     contributors:
       - name: "J.-P. Bruneton"
@@ -122,7 +133,11 @@ sources:
     note: >-
       States the question for the four quantum sets and lists the note of Zach Sparks as a claimed
       solution, without a Lean verified badge. The Lean statement was compared with this entry, and
-      the entry's account of the literature is the basis of the account given here.
+      the entry's account of the literature, with the catalogue's review of 17 December 2026
+      (docs/reviews/2026-12-17-literature-update.md), is the basis of the account given here. The
+      entry and the review are content of the catalogue's repository,
+      jpbruneton/open_quantum_problems, which its README places under CC BY 4.0 (LICENSE-CONTENT);
+      the MIT License of that repository (LICENSE) covers only its code.
 
 related_formalizations:
   - id: "https://github.com/zpsparks2026/falsifai-quantum-correlations/blob/70a107a28972c681386cca0d383cfe1de86211b8/harmonic-mean-bounds/fixed-box-threshold/lean/N23/Hilbert.lean"
@@ -132,9 +147,13 @@ related_formalizations:
       N23.gazi_box_commuting_operator_bound: for positive contractions on a complex Hilbert space
       that commute across the parties, and a unit vector whose expectations give the correlations
       and marginals of the box, n ≤ 13. According to the catalogue it was prepared with Claude Opus
-      5.5. It does not cover the local model, the other sets or density matrices. This repository
+      5.5. Its proof applies an operator inequality (witness_nonneg, from its N23/Main.lean, which
+      was not read here); judging from the coefficients 169 and 24 in the proof, it is the same
+      integer inequality at t = 1/13 as here. According to the catalogue entry, the local model and
+      the passage from general states to vector states are not formalized there. This repository
       does not use it, and no code from it appears here. The agents that wrote, reviewed and audited
-      the Lean statement here read its main theorem for comparison; the agent that proved the
+      the Lean statement here read its main theorem for comparison, and the file Hilbert.lean was
+      read in full for this account after the proofs were complete; the agent that proved the
       exclusion did not open it. Its build was not rerun here.
 
 status:
@@ -154,7 +173,8 @@ status:
     N23.no_state_realizes_box (for N ≥ 14, no positive functional on a unital C*-algebra gives the
     box with commuting two-outcome measurements in that algebra) and N23/PaperSets.lean proves
     N23.paper_threshold (the threshold for the sets as Gazi et al. define them: projective
-    measurements, unit vectors, local models with random responses).
+    measurements, unit vectors, local models with random responses). Challenge.lean contains two
+    deliberate sorry stubs, the statements that Comparator matches; no sorry occurs in any proof.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -185,8 +205,11 @@ status:
     the closures of Cq and Cqs, the note's inequality for t other than 1/13 and its consequence
     d² ≤ r w, the note's later supplements, and the almost-quantum membership of the box proved by
     Gazi et al. On Lean 4.37.1 each module has been compiled with warnings as errors and the axioms
-    printed (output/axioms.txt); lean/build.sh on a fresh copy, with its leanchecker replay, and
-    Comparator have not yet been run. The first version, on Lean 4.33.0, passed a fresh build with
+    printed (output/axioms.txt); a fresh copy of the same sources was then built the same way, its
+    axioms printed and all seven modules replayed with leanchecker, and all of it passed
+    (output/replay.txt). That check used the coordinating agent's scripts; lean/build.sh itself
+    and lake comparator have not been run locally. Comparator and the independent kernels are run
+    by Palomar's verification. The first version, on Lean 4.33.0, passed a fresh build with
     warnings as errors, the axiom check and a leanchecker replay of its four modules. No human
     expert has reviewed the statement or the proofs.
 
@@ -208,9 +231,11 @@ automation:
         (claude-opus-5-6) audited the result; an agent (claude-opus-5-5) ported the package to
         Lean 4.37.1 and the module system, added Challenge.lean and Solution.lean, and added
         N23.no_state_realizes_box and N23/PaperSets.lean, both ported from the auditor's scratch
-        files; an agent (claude-opus-5-5) wrote the README, this metadata and lean/build.sh.
+        files; an agent (claude-opus-5-5) wrote the README, this metadata and lean/build.sh; the
+        coordinating agent ran the clean-room build and kernel replay of the ported package
+        (output/replay.txt) with its own scripts.
       cost:
-        wall_time: "about two hours elapsed on 24 December 2026, from the statement to this metadata"
+        wall_time: "about three and a half hours elapsed on 24 December 2026, from the statement to this metadata"
         spend_usd: "not tracked"
         hardware: "Anthropic API for the models; Lean on one shared Linux machine"
       prompting_notes: >-
@@ -254,7 +279,9 @@ review:
     Lean 4.37.1 changed no statement: Defs.lean differs from the Lean 4.33.0 version only in its
     module header (module and public import Mathlib instead of import Mathlib), in its
     noncomputable section line, which became @[expose] public noncomputable section, and in line
-    breaks of six docstrings. No human expert has reviewed the statement or the proofs.
+    breaks of six docstrings. On Lean 4.37.1 a fresh copy was compiled module by module with
+    warnings as errors, the axioms printed and every module replayed with leanchecker
+    (output/replay.txt). No human expert has reviewed the statement or the proofs.
 
 alignment:
   namespace: "N23"
@@ -268,11 +295,11 @@ alignment:
       status: "proved"
       note: >-
         Proved for every N, including N = 0. As in the note, measurements are arbitrary two-outcome
-        POVMs; Cq uses density matrices, Cqs and Cqc unit vectors. The note also covers arbitrary
+        POVMs. Cq uses density matrices; Cqs and Cqc use unit vectors. The note also covers arbitrary
         states, which N23.no_state_realizes_box does outside the comparison.
     - source: >-
-        Gazi et al., p. 19, the question of catalogue entry N23: whether the box is quantum for
-        14 ≤ N ≤ 17
+        Gazi et al., end of Section 6 (p. 19), the question of catalogue entry N23: whether the box
+        is quantum for 14 ≤ N ≤ 17
       lean: "N23.outsideQuantum"
       module: "N23.Main"
       status: "proved"
@@ -285,8 +312,9 @@ alignment:
       module: "N23.Main"
       status: "proved"
       note: >-
-        Special cases of N23.threshold, proved with the note's witness and local model, not by the
-        paper's arguments.
+        Proposition 1 and the statement of Corollary 2 about this box are special cases of
+        N23.threshold, proved with the note's witness and local model, not by the paper's
+        arguments. The general face inequality of Corollary 2 is not formalized.
     - source: >-
         Zach Sparks, the note: the inequality, and with it the exclusion of the box for n ≥ 14,
         holds in every state on the unital C*-algebra generated by the effects, normal or not
